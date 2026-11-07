@@ -1,72 +1,177 @@
-# Contributing to Bus Tracker
+# 🤝 Contributing to Bus App
 
-First off, thank you for considering contributing to the Bus Tracker project!
+Thank you for your interest in contributing.
 
-## 🚦 "Golden Rule"
-**All 17 existing unit tests must pass** before a Pull Request can be considered.
-
----
-
-## 🛠 How to Get Started:
-
-1. **Fork the Repository**: Create your own copy of the project.
-2. **Create a Branch**: 
-   ```bash
-   git checkout -b feature/your-awesome-feature
-   ```
-3. **Set Up the Environment**: 
-
-   Ensure you have all dependencies installed from the requirements.txt.
+Bus App is a full-stack transit platform built with Django REST Framework, Kivy, Faker, and SQLite. Contributions that improve reliability, testing, usability, performance, and transit simulation features are always welcome.
 
 ---
 
-## 📂 Understanding the Project Structure:
+## ⚒️ Getting Started
 
-To keep the project clean, please place your code in the appropriate directory:
+### Clone the Repository
 
-- api/: General API endpoints and GTFS import logic.
+```bash
+git clone https://github.com/reory/bus_app.git
+cd bus_app
+```
 
-- bus_backend/apps/: Modular logic (Routes, Users, Real-time data).
+### Install Dependencies
 
-- frontend/: Kivy UI components and .kv styles.
+```bash
+pip install -r requirements.txt
+```
 
-- tests/: Any new features must include corresponding tests here.
+### Run Database Migrations
+
+```bash
+python manage.py migrate
+```
 
 ---
 
-## 🧪 Testing Requirements
-We use pytest. Before submitting any changes, run the full suite:
+## 🚀 Initial Data Setup
 
-```Bash
+Before running the application, initialize the sample transit data.
+
+### Import GTFS Data
+
+```bash
+python manage.py import_gtfs
+```
+
+### Generate Synthetic Routes and Stops
+
+```bash
+python manage.py seed_fake_stops --count 10
+```
+
+### Sync Data to the API Layer
+
+```bash
+python manage.py sync_gtfs_to_api
+```
+
+---
+
+## 🚍 Running the Application
+
+### Start the Backend
+
+```bash
+python manage.py runserver
+```
+
+### Start the Frontend
+
+```bash
+cd frontend
+python main.py
+```
+
+The Django backend must be running before launching the Kivy application.
+
+---
+
+## 🧩 Contribution Guidelines
+
+Please keep contributions:
+
+- Small and focused
+- Well documented
+- Consistent with the existing architecture
+- Backed by tests where practical
+- Aligned with the project's transit and mapping goals
+
+### ✅ Good Contributions
+
+- Bug fixes
+- New tests
+- Documentation improvements
+- UI improvements
+- Transit simulation enhancements
+- Performance improvements
+- Roadmap features
+
+### ❌ Please Avoid
+
+- Large unrelated changes in a single pull request
+- Unnecessary dependencies
+- Breaking existing functionality
+- Major architectural refactors without discussion
+
+---
+
+## 👨🏽‍💻 Development Guidelines
+
+### Backend
+
+Keep business logic within the Django application layer.
+
+When modifying:
+
+- Routes
+- Stops
+- Real-time tracking
+- User features
+
+please ensure API behaviour remains stable.
+
+### Frontend
+
+When modifying the Kivy interface:
+
+- Maintain responsive layouts
+- Avoid blocking the UI thread
+- Test common user workflows
+- Preserve compatibility with backend endpoints
+
+### Transit Data
+
+Changes affecting GTFS imports or synthetic route generation should be tested against a fresh database setup.
+
+---
+
+## 🧪 Testing
+
+Before submitting a pull request, please ensure:
+
+```bash
 pytest
 ```
 
-If you add a new feature, please add a new test file in tests/ to ensure your feature stays working in the future.
+runs successfully.
+
+Contributors are encouraged to add tests for:
+
+- API endpoints
+- GTFS imports
+- Data synchronization
+- Kivy workflows
+- User features
+- New roadmap features
 
 ---
 
-## 📝 Commit Messages
-- We prefer clear, descriptive commit messages:
+## 📸 UI Changes
 
-- feat: add real-time arrival predictions
-
-- fix: resolve crash on map screen window resize
-
-- docs: update installation instructions
+If your contribution changes the user interface, please include screenshots in your pull request.
 
 ---
 
-## 🚀 Submitting a Pull Request
+## 🛣️ Roadmap Areas
 
-- Push your branch to your fork.
+Contributions are especially welcome in:
 
-- Open a Pull Request against the main branch.
-
-- Describe your changes in detail: What was the problem? How did you fix it?
-
-- Await review! We try to look at all PRs within 72 hours.
+- Offline Spatial Caching
+- Geospatial Proximity & Geofencing
+- WebSocket Push Alerts
+- Multi-Stop Journey Planning
+- Rust-Powered Schedule Generation
+- Transit Analytics Enhancements
+- Mapping Improvements
 
 ---
 
-## ⚖️ Code of Conduct
-Be respectful, patient, and helpful to other contributors. We're all here to build something cool!
+## 📜 License
+
+By contributing, you agree that your contributions will be licensed under the MIT License.

@@ -17,6 +17,19 @@ A Reliable transit apps require robust front-end logic. I built this UK Bus App 
 
 ---
 
+## 📑 Table of Contents
+- [Features](#-features)
+- [Installation](#-installation)
+- [Database Initialisation](#database-initialisation--data-pipeline)
+- [Usage](#usage)
+- [Project Structure](#-project-structure)
+- [Testing](#testing)
+- [Tech Stack](#-technologies-used)
+- [Roadmap Features](#️-roadmap-features)
+- [Notes](#notes)
+
+---
+
 <details>
   <summary>📱 App Gallery</summary>
 
@@ -54,7 +67,7 @@ pip install -r requirements.txt
 python manage.py migrate
 ```
 
-### Database Initialization & Data Pipeline
+### Database Initialisation & Data Pipeline
 
 Since SQLite database files (db.sqlite3) are ignored in Git, you need to migrate the database and populate it using the following step-by-step pipeline:
 
@@ -149,10 +162,10 @@ pytest
 ## 🛣️ Roadmap Features
 
 - [x] Synthetic GTFS Generator (Faker)
-The Goal: Build a localized data factory to simulate a bustling city transit network.
+The Goal: Build a localised data factory to simulate a bustling city transit network.
 The Tech: Use `faker`.providers.address to generate realistic street name bus stops (e.g., "Main St & 4th Ave") and clamp random lat/long coordinates within a tight boundary to simulate a dense downtown core.
 
-- [x] Personalized Dashboards
+- [x] Personalised Dashboards
 The Goal: Let users see their daily commute countdown immediately.
 The Tech: Build a "Favourites" schema allowing users to pin specific stop IDs directly to the launch screen, skipping the route menus entirely.
 
