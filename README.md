@@ -63,7 +63,7 @@ A Reliable transit apps require robust front-end logic. I built this UK Bus App 
 ```bash
 git clone https://github.com/reory/bus_app.git
 cd bus_app
-pip install -r requirements.txt
+uv sync
 python manage.py migrate
 ```
 
@@ -86,13 +86,13 @@ python manage.py import_gtfs
 - **Step C: Seed Synthetic/Fake Stops and Routes**
 Uses the Faker library to generate multi-stop routes anchored near real GTFS points. You can change --count to generate more or fewer routes.
 ```bash
-python manage.py seed_fake_stops --count 10
+uv run python manage.py seed_fake_stops --count 10
 ```
 
 - **Step D: Sync GTFS & Seeded Data to API Layer**
 Projects all GTFS data and seeded synthetic routes into the API endpoints consumed by the Kivy mobile/desktop frontend.
 ```bash
-python manage.py sync_gtfs_to_api
+uv run python manage.py sync_gtfs_to_api
 ```
 
 **Quick Setup Summary (TL;DR)**
@@ -113,7 +113,7 @@ This project requires both the backend and frontend to be running simultaneously
 2. **Start the frontend:**
   cd frontend
    ```bash
-   python main.py
+   uv run python -m frontend.main
    ```
 
 ---
@@ -144,7 +144,7 @@ The project includes a comprehensive suite of 17 tests covering models, serializ
 
 To run the tests:
 ```bash
-pytest
+uv run python -m pytest
 ```
 
 ---
