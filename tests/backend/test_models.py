@@ -6,6 +6,8 @@ from api.models import Alert, Route, Stop
 
 @pytest.mark.django_db
 class TestTransitModels:
+    """Verify transit model relationships and behaviour."""
+
     def test_route_creation(self):
         """Verify that a route is created correctly."""
 

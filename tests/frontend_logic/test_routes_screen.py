@@ -17,6 +17,8 @@ class MockManager:
         self.stops_screen = MagicMock()
 
     def get_screen(self, name):
+        """Return the requested test screen or a mock object."""
+
         if name == "stops":
             return self.stops_screen
         return MagicMock()
@@ -104,6 +106,8 @@ def test_select_favourite_navigation(routes_screen):
     routes_screen.manager.get_screen = lambda name: routes_screen.manager.prediction_screen if name == "prediction" else MagicMock()
 
     class MockFavourite:
+        """Provide a mock favourite stop for testing."""
+
         stop_id = "S102"
         route_id = "1"
 

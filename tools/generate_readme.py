@@ -11,6 +11,8 @@ TEMPLATE_FILE = "readme_template.md"
 
 # Helper: Ask user with default
 def ask(prompt, default=""):
+    """Prompt for user input and return a default value if empty."""
+
     value = input(f"{prompt} [{default}]: ").strip()
     return value or default
 
@@ -18,6 +20,8 @@ def ask(prompt, default=""):
 
 # Auto-detect project structure
 def detect_structure():
+    """Detect and summarise the current project structure."""
+
     items = []
     for name in os.listdir("."):
         if name.startswith("."):
@@ -33,6 +37,8 @@ def detect_structure():
 
 # Auto-suggest run command
 def guess_run_command():
+    """Guess an appropriate command for running the project."""
+
     files = os.listdir(".")
 
     if "main.py" in files:
@@ -52,6 +58,8 @@ def guess_run_command():
 
 # Auto-detect technologies
 def detect_technologies():
+    """Detect project technologies from common configuration files."""
+
     tech = []
 
     # Python projects
@@ -83,6 +91,8 @@ def detect_technologies():
 
 # Main generator logic
 def main():
+    """Generate a README file from user input and detected project metadata."""
+
     print(f"{BLUE}=== README generator (smart version) ==={RESET}")
 
     project_name = ask("Project name")

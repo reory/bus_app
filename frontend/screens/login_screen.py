@@ -4,7 +4,7 @@ from kivy.lang import Builder  # noqa
 from kivy.properties import StringProperty
 from kivy.uix.label import Label  # noqa            
 from kivy.uix.screenmanager import Screen
-from widgets.error_popup import ErrorPopup
+from frontend.widgets.error_popup import ErrorPopup
 
 
 class LoginScreen(Screen):
@@ -15,7 +15,7 @@ class LoginScreen(Screen):
     # Stores the password input as reactive UI value.
     password = StringProperty("")
 
-    def on_enter(self):
+    def on_enter(self, *args):
         """Handles actions when the login screen becomes active and enters a view."""
 
         print("LoginScreen: loaded!")

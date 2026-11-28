@@ -3,8 +3,9 @@ import threading
 from kivy.clock import Clock
 from kivy.properties import ListProperty, StringProperty
 from kivy.uix.screenmanager import Screen
-from services.api import add_favourite, get_stops
-from widgets.error_popup import ErrorPopup
+
+from frontend.services.api import add_favourite, get_stops
+from frontend.widgets.error_popup import ErrorPopup
 
 
 class StopsScreen(Screen):
@@ -16,7 +17,7 @@ class StopsScreen(Screen):
     # list of stops returned from the backend
     stops = ListProperty([])
 
-    def on_pre_enter(self):
+    def on_pre_enter(self, *args):
         """Called automatically when the screen is about to be shown."""
 
         print(f"StopsScreen: on_pre_enter called with route_id={self.route_id}")

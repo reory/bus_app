@@ -32,5 +32,5 @@ def get_predictions(request):
         # No matching prediction found.
         return Response({"message": "No prediction available"})
     
-    # Return serialized prediction data.
+    # Return serialised prediction data.
     return Response(PredictionSerializer(latest).data)

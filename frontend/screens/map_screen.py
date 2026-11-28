@@ -2,8 +2,9 @@ import random
 from pathlib import Path
 
 from kivy.uix.screenmanager import Screen
-from utils.constants import STOP_POSITIONS
-from widgets.map_pin import MapPin
+
+from frontend.utils.constants import STOP_POSITIONS
+from frontend.widgets.map_pin import MapPin
 
 
 class MapScreen(Screen):
@@ -12,7 +13,7 @@ class MapScreen(Screen):
     stop_id = ""
     stop_name = ""
 
-    def on_pre_enter(self):
+    def on_pre_enter(self, *args):
         """Run setup tasks just before the screen becomes visible."""
 
         image = self.ids.map_image

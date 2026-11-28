@@ -12,7 +12,7 @@ from bus_backend.apps.routes.views import RouteListView, StopListView
 
 @pytest.mark.django_db
 def test_route_list_view():
-    """1. Test that RouteListView returns all routes and uses RouteSerializer."""
+    """1. Test that RouteListView returns all routes and uses RouteSerialiser."""
 
     Route.objects.create(
         route_id="R100", 
@@ -97,9 +97,9 @@ def test_stop_list_view_with_route_filter():
     assert response.data[0]["stop_id"] == "S11"
 
 
-def test_trip_serializer_coverage():
-    """Explicitly exercise TripSerializer to guarantee 100% coverage on serializers.py."""
+def test_trip_serialiser_coverage():
+    """Explicitly exercise TripSerialiser to guarantee 100% coverage on serialisers.py."""
 
-    # This ensures TripSerializer's Meta configuration is evaluated by pytest-cov
-    serializer = TripSerializer()
-    assert "fields" in serializer.Meta.__dict__ or serializer.Meta.fields == "__all__"
+    # This ensures TripSerialiser's Meta configuration is evaluated by pytest-cov
+    serialiser = TripSerializer()
+    assert "fields" in serialiser.Meta.__dict__ or serialiser.Meta.fields == "__all__"

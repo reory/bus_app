@@ -1,4 +1,4 @@
-# Access the active user model (supports customization of fields too.)
+# Access the active user model (supports customisation of fields too.)
 from django.contrib.auth import get_user_model
 from django.db import models
 

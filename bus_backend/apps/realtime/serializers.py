@@ -4,7 +4,8 @@ from .models import Prediction
 
 
 class PredictionSerializer(serializers.ModelSerializer):
-    """Serializer for Prediction model data."""
+    """Serialiser for Prediction model data."""
+
     class Meta:
         # Use the POrediction model.
         model = Prediction

@@ -6,6 +6,7 @@ class Route(models.Model):
     Stores key identifiers and metadata so trips and realtime data
     can be linked back to the correct route.
     """
+
     # unique GTFS identifer for this route.
     route_id = models.CharField(max_length=50, unique=True)
     # Public facing short code - "12", "vb3", etc

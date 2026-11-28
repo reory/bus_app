@@ -38,7 +38,7 @@ async def test_get_prediction_format():
     route_id = "R55"
     mock_response = {"arrival_time": "5 min", "status": "On time"}
     
-    # Mock the specific parameterized URL
+    # Mock the specific parameterised URL
     respx.get(f"{BASE_URL}/api/predictions/{route_id}/{stop_id}/").mock(
         return_value=Response(200, json=mock_response)
     )

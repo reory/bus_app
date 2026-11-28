@@ -3,3 +3,11 @@
 exclude = [
     "**/migrations/*.py",
 ]
+
+# Kivy imports resolve at runtime but are not currently
+# recognised by Ty's import analysis.
+[tool.ty.analysis]
+allowed-unresolved-imports = [
+    "kivy",
+    "kivy.*",
+]

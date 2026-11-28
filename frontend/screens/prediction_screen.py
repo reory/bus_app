@@ -3,8 +3,9 @@ import threading
 from kivy.clock import Clock
 from kivy.properties import DictProperty, StringProperty
 from kivy.uix.screenmanager import Screen
-from services.api import get_prediction
-from widgets.error_popup import ErrorPopup
+
+from frontend.services.api import get_prediction
+from frontend.widgets.error_popup import ErrorPopup
 
 
 class PredictionScreen(Screen):
@@ -17,7 +18,7 @@ class PredictionScreen(Screen):
     # Prediction data from backend.
     prediction = DictProperty({})
 
-    def on_pre_enter(self):
+    def on_pre_enter(self, *args):
         """Called automatically when the screen is about to be shown."""
 
         print(

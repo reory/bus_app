@@ -12,7 +12,7 @@ from bus_backend.apps.users.models import User, UserFavourite
 # Import the database models.
 from .models import Alert, Route
 
-# Serializers convert models to JSON.
+# Serialisers convert models to JSON.
 from .serializers import (
     AlertSerializer,
     RouteSerializer,
@@ -30,6 +30,7 @@ class UserFavouriteListView(APIView):
     """Handles listing and creating user favourite pinned stops."""
 
     def get(self, request):
+        """Return the user's favourite stops."""
 
         username = request.query_params.get("username", "admin")
         favourites = UserFavourite.objects.filter(user__username=username)
@@ -37,6 +38,7 @@ class UserFavouriteListView(APIView):
         return Response(serializer.data)
 
     def post(self, request):
+        """Create a new user favourite stop."""
 
         username = request.data.get("username", "admin35")
         user, _ = User.objects.get_or_create(username=username)
@@ -58,6 +60,7 @@ class RouteListView(APIView):
     """Handles GET requests for listing all available bus routes."""
 
     def get(self, request):
+        """Return all available bus routes."""
 
         # Fetch all route records from the database.
         routes = Route.objects.all()
@@ -71,10 +74,11 @@ class StopListView(APIView):
     """Returns all stops belonging to a specific route."""
 
     def get(self, request, route_id):
+        """Return stops for the specified route."""
 
         # Filter stops by the given route ID.
         stops = APIStop.objects.filter(route__route_id=route_id)
-        # Serialize the list of stops.
+        # Serialise the list of stops.
         serializer = StopSerializer(stops, many=True)
 
         # Return JSON back to the frontend.
@@ -85,6 +89,7 @@ class PredictionView(APIView):
     """Provides arrival predictions for a given route and stop."""
 
     def get(self, request, route_id, stop_id):
+        """Return arrival predictions for a route and stop."""
 
         # Base arrival time for the route.
         base_minutes = 3
@@ -113,6 +118,7 @@ class AlertListView(APIView):
     """Returns all active alerts, newest first."""
 
     def get(self, request):
+        """Return active service alerts."""
 
         # Sort alerts by newest first.
         alerts = Alert.objects.all().order_by("-created_at")

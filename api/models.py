@@ -8,6 +8,7 @@ Do NOT infer transit meaning from these models.
 """
 
 class Route(models.Model):
+    """Represent a bus route and its identifying details."""
 
     # Use a short string ID - "5" or "C32" instead of auto-increment.
     route_id = models.CharField(primary_key=True, max_length=20)
@@ -20,6 +21,7 @@ class Route(models.Model):
         return f"{self.short_name} - {self.long_name}"
 
 class Stop(models.Model):
+    """Represent a stop along a bus route."""
 
     # Stop IDs come from external sources. so keep them as a string.
     stop_id = models.CharField(primary_key=True, max_length=20)
@@ -40,6 +42,7 @@ class Stop(models.Model):
         ordering = ("order",)
 
 class Alert(models.Model):
+    """Represent a service alert for routes or passengers."""
     
     # Full alert text - delays, closures, warnings, etc.
     message = models.TextField()

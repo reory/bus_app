@@ -9,9 +9,13 @@ from bus_backend.apps.routes.models import Route, Stop, StopTime, Trip
 fake = Faker()
 
 class Command(BaseCommand):
+    """Generate realistic multi-stop bus routes for development and testing."""
+
     help = "Seeds the database with realistic multi-stop routes chained together logically."
 
     def add_arguments(self, parser):
+        """Register custom command-line arguments."""
+
         parser.add_argument(
             "--count", 
             type=int, 
@@ -20,6 +24,8 @@ class Command(BaseCommand):
         )
 
     def handle(self, *args, **kwargs):
+        """Create fake route, stop, trip, and timetable data."""
+
         count = kwargs["count"]
         real_stops = list(Stop.objects.all())
 

@@ -3,22 +3,23 @@ import os
 from kivy.app import App
 from kivy.lang import Builder
 from kivy.uix.screenmanager import ScreenManager
-from screens.alerts_screen import (
+
+from frontend.screens.alerts_screen import (
     AlertItem,  # noqa
     AlertsScreen,
 )
 
 # Import screen classes
-from screens.login_screen import LoginScreen
-from screens.map_screen import MapScreen
-from screens.prediction_screen import PredictionScreen
+from frontend.screens.login_screen import LoginScreen
+from frontend.screens.map_screen import MapScreen
+from frontend.screens.prediction_screen import PredictionScreen
 
 # Import for kivy class registration.
-from screens.routes_screen import (
+from frontend.screens.routes_screen import (
     RouteItem,  # noqa
     RoutesScreen,
 )
-from screens.stops_screen import StopsScreen
+from frontend.screens.stops_screen import StopsScreen
 
 
 class BusApp(App):

@@ -9,11 +9,15 @@ from bus_backend.apps.routes.models import Route, Stop, StopTime, Trip
 
 @pytest.fixture
 def api_client():
+    """Provide a DRF API test client."""
+
     return APIClient()
 
 
 @pytest.mark.django_db
 class TestViews:
+    """Verify API views return the expected responses."""
+
     def test_get_routes(self, api_client):
         """Test the RouteListView returns a 200 and all routes."""
 
@@ -109,6 +113,7 @@ class TestViews:
 
     def test_user_favourites_get_and_post(self, api_client):
         """Test listing and creating user favourites via the API."""
+
         from bus_backend.apps.users.models import User, UserFavourite
 
         user = User.objects.create_user(username="busapp35", password="password")

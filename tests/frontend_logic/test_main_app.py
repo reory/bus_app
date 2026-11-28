@@ -30,7 +30,7 @@ def test_bus_app_build_lifecycle(mock_screen_manager_cls, mock_builder):
     mock_sm_instance = MagicMock()
     mock_screen_manager_cls.return_value = mock_sm_instance
     
-    # Initialize app and run build lifecycle
+    # Initialise app and run build lifecycle
     app = BusApp()
     root_widget = app.build()
     

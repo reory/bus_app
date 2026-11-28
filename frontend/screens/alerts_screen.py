@@ -4,8 +4,9 @@ from kivy.clock import Clock
 from kivy.properties import ListProperty, StringProperty
 from kivy.uix.boxlayout import BoxLayout
 from kivy.uix.screenmanager import Screen
-from services.api import get_alerts
-from widgets.error_popup import ErrorPopup
+
+from frontend.services.api import get_alerts
+from frontend.widgets.error_popup import ErrorPopup
 
 
 class AlertsScreen(Screen):
@@ -16,7 +17,7 @@ class AlertsScreen(Screen):
 
     previous_screen = StringProperty("routes")
 
-    def on_pre_enter(self):
+    def on_pre_enter(self, *args):
         """Called automatically when the screen is about to be shown."""
 
         print(
