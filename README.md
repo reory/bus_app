@@ -1,6 +1,6 @@
 # 🚍 Bus App
 
-![Python Version](https://img.shields.io/badge/python-3.11-blue)
+![Python Version](https://img.shields.io/badge/python-3.12-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Repo Size](https://img.shields.io/github/repo-size/reory/bus_app)
 ![Last Commit](https://img.shields.io/github/last-commit/reory/bus_app)

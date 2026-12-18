@@ -75,7 +75,6 @@ def test_select_route_navigation(routes_screen):
     assert routes_screen.manager.current == "stops"
 
 
-@pytest.mark.asyncio
 @respx.mock
 @patch("frontend.screens.routes_screen.get_favourites")
 @patch("frontend.screens.routes_screen.get_routes")
